@@ -1,10 +1,10 @@
 name: Publish site
 
 # Publishes the read-only learning site (site/) to GitHub Pages
-# every time main is updated.
+# every time dev is updated.
 on:
   push:
-    branches: [main]
+    branches: [dev]
     paths: ["site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 

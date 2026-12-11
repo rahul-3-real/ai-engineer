@@ -22,7 +22,7 @@ ai-engineer/
 └── playground/      small experiments, grouped by area
 ```
 
-**Workflow:** run `/teach` on the Mac → practise in `projects/` or `playground/` → tick concepts below → merge `dev` into `main` and push → the site updates.
+**Workflow:** run `/teach` on the Mac → practise in `projects/` or `playground/` → tick concepts below → push `dev` → the site updates.
 
 ## How I'm using this roadmap
 
