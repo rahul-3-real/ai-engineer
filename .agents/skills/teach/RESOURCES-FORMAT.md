@@ -1,6 +1,6 @@
 # RESOURCES.md Format
 
-`RESOURCES.md` (saved at `_docs/teach/RESOURCES.md`) is the curated set of trusted sources for this topic. Knowledge for explainers should be drawn from here, not from parametric guesses. Wisdom comes from the communities listed here.
+`RESOURCES.md` (saved at `learning/RESOURCES.md`) is the curated set of trusted sources for this topic. Knowledge for explainers should be drawn from here, not from parametric guesses. Wisdom comes from the communities listed here.
 
 ## Structure
 

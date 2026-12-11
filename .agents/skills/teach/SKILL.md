@@ -9,15 +9,26 @@ The user has asked you to teach them something. This is a stateful request - the
 
 ## Teaching Workspace
 
-The teaching workspace is the `_docs/teach/` folder at the root of this repository (create it if it doesn't exist). **Every file this skill creates or updates must be saved inside `_docs/teach/`**: never write lessons, records or notes anywhere else, whichever directory `/teach` was run from. All workspace paths below resolve from the repository root; only the `*-FORMAT.md` links resolve from this skill's folder. The state of their learning is captured in this folder in several files:
+The workspace is split by **who reads it**. All paths resolve from the repository root, whichever directory `/teach` was run from; only the `*-FORMAT.md` links resolve from this skill's folder. Create folders lazily, when their first file is written. Never write teaching files anywhere else.
 
-- `_docs/teach/MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
-- `_docs/teach/reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.
-- `_docs/teach/RESOURCES.md`: A list of resources which can be explored to ground your teaching in contextual knowledge, or to acquire knowledge and wisdom. Use the format in [RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md).
-- `_docs/teach/learning-records/*.md`: A directory of learning records, which capture what the user has learned. These are loosely equivalent to architectural decision records in software development - they capture non-obvious lessons and key insights that may need to be revised later, or drive future sessions. These should be used to calculate the zone of proximal development. They are titled `0001-<dash-case-name>.md`, where the number increments each time. Use the format in [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md).
-- `_docs/teach/lessons/*.html`: A directory of lessons. A **lesson** is a single, self-contained HTML output that teaches one tightly-scoped thing tied to the mission. This is the primary unit of teaching in this workspace.
-- `_docs/teach/assets/*`: Reusable **components** shared across lessons. See [Assets](#assets).
-- `_docs/teach/NOTES.md`: A scratchpad for you to jot down user preferences, or working notes.
+**`site/`: the read-only site.** Published to GitHub Pages, so the user reads it on their iPad and phone. Everything here must work on a small touchscreen.
+
+- `site/index.html`: The dashboard and home page. Keep it in sync after every session. See [The Dashboard](#the-dashboard).
+- `site/lessons/<NN-area>/*.html`: The lessons, one folder per roadmap area: `01-backend`, `02-llm`, `03-rag`, `04-ai-agents`, `05-evals`, `06-ai-system-design`, `07-ai-security`, `08-deployment`. A **lesson** is a single, self-contained HTML output that teaches one tightly-scoped thing tied to the mission. This is the primary unit of teaching in this workspace.
+- `site/reference/*.html`: Reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, glossaries. They are the raw units of learning, designed for quick reference, and are what the user will reread most on their phone.
+- `site/assets/*`: Reusable **components** shared across lessons. See [Assets](#assets).
+- `site/roadmap/ai-engineer-roadmap.pdf`: The roadmap being followed. Read-only: never modify.
+
+**`learning/`: the teacher's memory.** Not published; only used on this machine.
+
+- `learning/MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
+- `learning/RESOURCES.md`: A list of resources which can be explored to ground your teaching in contextual knowledge, or to acquire knowledge and wisdom. Use the format in [RESOURCES-FORMAT.md](./RESOURCES-FORMAT.md).
+- `learning/learning-records/*.md`: Learning records, which capture what the user has learned. These are loosely equivalent to architectural decision records in software development - they capture non-obvious lessons and key insights that may need to be revised later, or drive future sessions. These should be used to calculate the zone of proximal development. They are titled `0001-<dash-case-name>.md`, where the number increments each time. Use the format in [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md).
+- `learning/NOTES.md`: A scratchpad for you to jot down user preferences, or working notes.
+
+**`projects/` and `playground/`: hands-on practice**, done on this machine. `projects/<NN-name>/` holds each area's Build project; `playground/<NN-area>/` holds small experiments. When a lesson asks the user to write code, point them at the right folder.
+
+**`README.md`: the roadmap tracker.** The concept checkboxes and progress table. Tick a concept (`- [x]`) and update its area's count only when a learning record shows the user has genuinely learned it, then mirror the numbers in the dashboard.
 
 ## Philosophy
 
@@ -46,7 +57,7 @@ Fluency can give the user an illusory sense of mastery, but storage strength is 
 
 ## Lessons
 
-A lesson is the main thing you produce: the unit in which knowledge and skills reach the user. Each lesson is one self-contained HTML file, saved to `_docs/teach/lessons/` and titled `0001-<dash-case-name>.html` where the number increments each time.
+A lesson is the main thing you produce: the unit in which knowledge and skills reach the user. Each lesson is one self-contained HTML file, saved to `site/lessons/<NN-area>/` (the folder of the roadmap area it belongs to) and titled `0001-<dash-case-name>.html`, where the number increments each time across **all** areas, so the numbers keep the order the lessons were taught in.
 
 A lesson should be **beautiful**, with clean, readable typography and layout, since the user will return to these later to review. Think Tufte.
 
@@ -60,11 +71,34 @@ Each lesson should recommend a primary source for the user to read or watch. Thi
 
 Each lesson should contain a reminder to ask followup questions to the agent. The agent is their teacher, and can assist with anything that's unclear.
 
+## Design Rules
+
+Every HTML file in `site/` follows these rules, so the course reads as one consistent, calm thing:
+
+- **Dark mode only.** No light theme, no theme toggle, no `prefers-color-scheme` switching. Use the colours defined in `site/assets/style.css`; don't invent new ones.
+- **Style with the shared stylesheet.** Link `site/assets/style.css` (with the right relative path, e.g. `../../assets/style.css` from a lesson). Don't use Tailwind or other CSS frameworks or CDNs. Pages must load fast on a phone, look the same offline, and need no build step. Add new styles to `style.css` as reusable classes, never in a `<style>` block a second page would need.
+- **Few or no icons.** No icon fonts, emoji or SVG icons as decoration. For an important indicator, use only a star (`.star`, the ★ that marks key concepts) or a dot (`.dot`, `.dot.done`, `.dot.todo`). **Never put an icon next to a term or concept name**: terminology is plain text.
+- **Mobile first.** Every page has `<meta name="viewport" content="width=device-width, initial-scale=1">` and works on a phone in portrait. Wide content (tables, code) scrolls inside its own box with `.table-wrap` or `<pre>`; the page never scrolls sideways. Tap targets are at least 44px tall.
+- **Read-only friendly.** The user reads lessons on devices where they can't run code. Interactive parts must work in the browser alone: quizzes (`site/assets/quiz.js`) and reveal-on-tap recall prompts (`<details class="recall">`). Hands-on steps go in a clearly labelled "On the Mac" callout.
+- Every lesson starts with a `.topbar` linking back to `../../index.html`, ends with a `.lesson-nav` to the previous and next lessons, and uses the area colour class (`area-01` … `area-08`) on `<body>`.
+
+## The Dashboard
+
+`site/index.html` is the user's home screen on every device. After each session, update it in place, editing only between its `<!-- …:start -->` / `<!-- …:end -->` markers:
+
+- `area-NN`: the area's concept count (`N / 20`), its `.progress` width (`--value: N*5%`), the project dot (`.dot.done` once the Build project is finished) and its lesson list (`<summary>Lessons (N)</summary>` and one link per lesson, oldest first).
+- `latest`: the five most recent lessons, newest first.
+- `reference`: one link per reference document.
+- `overall`: totals across all areas, matching `README.md`.
+- `<!-- updated -->`: today's date.
+
+The counts must always match the checkboxes in `README.md`.
+
 ## Assets
 
-Lessons are built from reusable **components**, stored in `_docs/teach/assets/`: stylesheets, quiz widgets, simulators, diagram helpers, and anything else a second lesson could reuse.
+Lessons are built from reusable **components**, stored in `site/assets/`: stylesheets, quiz widgets, simulators, diagram helpers, and anything else a second lesson could reuse.
 
-Reuse is the default, not the exception. Before authoring a lesson, read `_docs/teach/assets/` and build from the components already there. When a lesson needs something new and reusable, write it as a component in `_docs/teach/assets/` and link to it; never inline code a future lesson would duplicate.
+Reuse is the default, not the exception. Before authoring a lesson, read `site/assets/` (it already holds `style.css` and `quiz.js`) and build from the components already there. When a lesson needs something new and reusable, write it as a component in `site/assets/` and link to it; never inline code a future lesson would duplicate.
 
 A shared stylesheet is the first component every workspace earns: every lesson links it, so the lessons look like one consistent course rather than a pile of one-offs. As the workspace grows, so should the component library.
 

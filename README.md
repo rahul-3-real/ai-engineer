@@ -2,7 +2,27 @@
 
 My notes, experiments, and projects from learning AI engineering.
 
-I'm following the [AI Engineer Roadmap](_docs/ai-engineer-roadmap.pdf) (by @backendlore): **160 concepts across 8 areas, learned in order**, with one project to build at the end of each area.
+I'm following the [AI Engineer Roadmap](site/roadmap/ai-engineer-roadmap.pdf) (by @backendlore): **160 concepts across 8 areas, learned in order**, with one project to build at the end of each area.
+
+## Repository layout
+
+I learn and practise on my Mac, and read on my iPad and phone. The `site/` folder is published as a read-only website; everything else stays here.
+
+```
+ai-engineer/
+├── README.md        roadmap tracker (this file)
+├── site/            read-only site, published to GitHub Pages
+│   ├── index.html     dashboard: progress, latest lessons, reference
+│   ├── lessons/       one folder per area (01-backend … 08-deployment)
+│   ├── reference/     cheat sheets and glossary
+│   ├── assets/        shared dark-mode styles and quiz widget
+│   └── roadmap/       the roadmap PDF
+├── learning/        the /teach skill's memory: mission, resources, learning records
+├── projects/        the 8 "Build" projects, one folder each
+└── playground/      small experiments, grouped by area
+```
+
+**Workflow:** run `/teach` on the Mac → practise in `projects/` or `playground/` → tick concepts below → merge `dev` into `main` and push → the site updates.
 
 ## How I'm using this roadmap
 

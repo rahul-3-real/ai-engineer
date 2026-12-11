@@ -1,0 +1,288 @@
+/* ==========================================================================
+   AI Engineer: shared stylesheet (dark mode only)
+   Every page in site/ links this file. Add new components here, never inline.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0b0b0e;
+  --surface: #131318;
+  --surface-2: #1a1a21;
+  --border: #26262f;
+
+  /* Text */
+  --text: #ece8e1;
+  --text-muted: #a19d96;
+  --text-faint: #6c6963;
+
+  /* Accent + states */
+  --accent: #f5b14c;
+  --good: #4ade80;
+  --bad: #f87171;
+
+  /* Area colours (match the roadmap PDF) */
+  --area-01: #5fb4f5; /* Backend */
+  --area-02: #a78bfa; /* LLM */
+  --area-03: #f5b14c; /* RAG */
+  --area-04: #4ade9a; /* AI Agents */
+  --area-05: #f472b6; /* Evals */
+  --area-06: #8b9cf8; /* AI System Design */
+  --area-07: #f87171; /* AI Security */
+  --area-08: #2dd4bf; /* Deployment */
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", "Charter", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  --measure: 42rem;
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.7 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layout ---------- */
+
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 2.5rem;
+}
+.topbar a { color: var(--text-faint); text-decoration: none; }
+.topbar a:hover { color: var(--text); }
+
+/* ---------- Typography ---------- */
+
+h1, h2, h3 { font-family: var(--font-serif); line-height: 1.2; font-weight: 700; }
+h1 { font-size: clamp(2rem, 7vw, 2.75rem); margin: 0.25rem 0 0.75rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 2.75rem 0 0.75rem; }
+h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; font-family: var(--font-sans); }
+
+h1 em, h2 em { color: var(--accent); }
+
+p, ul, ol { margin: 0 0 1.1rem; }
+ul, ol { padding-left: 1.3rem; }
+li { margin-bottom: 0.35rem; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+strong { color: #fff; font-weight: 600; }
+
+.lede { font-size: 1.15rem; color: var(--text-muted); }
+.muted { color: var(--text-muted); }
+.small { font-size: 0.85rem; }
+
+.eyebrow {
+  font: 600 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+/* Area colour: add class="area-01" … "area-08" to any element */
+.area-01 { --area: var(--area-01); }
+.area-02 { --area: var(--area-02); }
+.area-03 { --area: var(--area-03); }
+.area-04 { --area: var(--area-04); }
+.area-05 { --area: var(--area-05); }
+.area-06 { --area: var(--area-06); }
+.area-07 { --area: var(--area-07); }
+.area-08 { --area: var(--area-08); }
+.area-text { color: var(--area, var(--accent)); }
+
+/* ---------- Indicators (stars and dots only, no icons) ---------- */
+
+.star::before { content: "★"; color: var(--accent); margin-right: 0.4em; }
+.dot {
+  display: inline-block;
+  width: 0.5em; height: 0.5em;
+  border-radius: 50%;
+  background: var(--area, var(--accent));
+  margin-right: 0.5em;
+  vertical-align: 0.1em;
+}
+.dot.done { background: var(--good); }
+.dot.todo { background: transparent; border: 1px solid var(--text-faint); }
+
+/* ---------- Code ---------- */
+
+code, pre, kbd { font-family: var(--font-mono); font-size: 0.88em; }
+:not(pre) > code {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+}
+pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  line-height: 1.55;
+  margin: 0 0 1.25rem;
+}
+
+/* ---------- Tables ---------- */
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.25rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.03em; }
+
+/* ---------- Callouts ---------- */
+
+.callout {
+  border-left: 3px solid var(--area, var(--accent));
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 0.9rem 1.1rem;
+  margin: 1.5rem 0;
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout .label {
+  display: block;
+  font: 600 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--area, var(--accent));
+  margin-bottom: 0.5rem;
+}
+
+/* "Primary source" box and "Ask your teacher" box use the same callout */
+.source { --area: var(--accent); }
+.ask { --area: var(--text-faint); }
+
+/* ---------- Cards / lists of links ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.link-list { list-style: none; padding: 0; margin: 0; }
+.link-list li { margin: 0; border-bottom: 1px solid var(--border); }
+.link-list li:last-child { border-bottom: 0; }
+.link-list a {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.link-list a:hover { color: var(--accent); }
+.link-list .num { font: 0.8rem var(--font-mono); color: var(--area, var(--text-faint)); min-width: 2.5rem; }
+.empty { color: var(--text-faint); font-size: 0.9rem; padding: 0.4rem 0; }
+
+/* ---------- Progress ---------- */
+
+.progress {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  width: var(--value, 0%);
+  background: var(--area, var(--accent));
+  border-radius: 99px;
+}
+
+.area-row { padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+.area-row:last-child { border-bottom: 0; }
+.area-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 0.5rem; }
+.area-head h3 { margin: 0; font-size: 1.05rem; }
+.area-head .count { font: 0.8rem var(--font-mono); color: var(--text-faint); white-space: nowrap; }
+.area-num { font: 0.8rem var(--font-mono); color: var(--area); margin-right: 0.6rem; }
+.area-row .project { font-size: 0.85rem; color: var(--text-muted); margin: 0.6rem 0 0.3rem; }
+.area-row details { margin-top: 0.4rem; }
+.area-row summary { cursor: pointer; font-size: 0.85rem; color: var(--text-muted); }
+
+/* ---------- Quiz (see assets/quiz.js) ---------- */
+
+.quiz {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  margin: 1.5rem 0;
+}
+.quiz .question { font-weight: 600; margin-bottom: 0.8rem; }
+.quiz .option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+.quiz .option:hover:not(:disabled) { border-color: var(--text-faint); }
+.quiz .option:disabled { cursor: default; }
+.quiz .option.correct { border-color: var(--good); background: rgba(74, 222, 128, 0.08); }
+.quiz .option.wrong { border-color: var(--bad); background: rgba(248, 113, 113, 0.08); }
+.quiz .feedback { margin-top: 0.6rem; font-size: 0.92rem; color: var(--text-muted); }
+.quiz .feedback:empty { display: none; }
+
+/* Reveal-on-tap recall prompt: <details class="recall"> */
+.recall {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  margin: 1.25rem 0;
+}
+.recall summary { cursor: pointer; font-weight: 600; }
+.recall[open] summary { margin-bottom: 0.6rem; }
+
+/* ---------- Lesson footer nav ---------- */
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.lesson-nav a { text-decoration: none; }
+
+footer.site-footer {
+  margin-top: 3rem;
+  font: 0.75rem var(--font-mono);
+  color: var(--text-faint);
+}
